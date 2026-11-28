@@ -42,5 +42,12 @@ add_call "+15550100103" 1 300
 add_call "+15550100199" 3 1500   # unknown number
 add_call "+15550100104" 1 2900
 
+# Star two contacts so the Home favourites row has something to show
+for who in "Ada Lovelace" "Ben Okafor"; do
+  cid=$(adb shell content query --uri content://com.android.contacts/contacts --projection _id:display_name \
+        | grep "display_name=$who" | sed -n 's/.*_id=\([0-9]*\),.*/\1/p' | head -1)
+  [ -n "$cid" ] && adb shell content update --uri "content://com.android.contacts/contacts/$cid" --bind starred:i:1 >/dev/null
+done
+
 echo "contacts: $(adb shell content query --uri content://com.android.contacts/contacts --projection _id | wc -l)"
 echo "calls:    $(adb shell content query --uri content://call_log/calls --projection _id | wc -l)"
