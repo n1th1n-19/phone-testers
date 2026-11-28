@@ -14,8 +14,8 @@ add_contact() { # name number
   adb shell content insert --uri content://com.android.contacts/raw_contacts \
     --bind account_type:n: --bind account_name:n: >/dev/null
   local id
-  id=$(adb shell content query --uri content://com.android.contacts/raw_contacts --projection _id --sort "_id DESC" \
-       | head -1 | sed -n 's/.*_id=\([0-9]*\).*/\1/p')
+  id=$(adb shell content query --uri content://com.android.contacts/raw_contacts --projection _id \
+       | tail -1 | sed -n 's/.*_id=\([0-9]*\).*/\1/p')
   [ -n "$id" ] || { echo "no raw contact id for $1"; return 1; }
   adb shell content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:"$id" \
     --bind mimetype:s:vnd.android.cursor.item/name --bind data1:s:"$1" >/dev/null
