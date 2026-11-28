@@ -18,9 +18,9 @@ add_contact() { # name number
        | tail -1 | sed -n 's/.*_id=\([0-9]*\).*/\1/p')
   [ -n "$id" ] || { echo "no raw contact id for $1"; return 1; }
   adb shell content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:"$id" \
-    --bind mimetype:s:vnd.android.cursor.item/name --bind data1:s:"$1" >/dev/null
+    --bind mimetype:s:vnd.android.cursor.item/name --bind "data1:s:'$1'" >/dev/null
   adb shell content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:"$id" \
-    --bind mimetype:s:vnd.android.cursor.item/phone_v2 --bind data1:s:"$2" --bind data2:i:2 >/dev/null
+    --bind mimetype:s:vnd.android.cursor.item/phone_v2 --bind "data1:s:'$2'" --bind data2:i:2 >/dev/null
 }
 add_call() { # number type(1 in,2 out,3 missed) minutes_ago
   local now ts
