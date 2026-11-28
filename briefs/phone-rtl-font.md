@@ -1,6 +1,6 @@
 # Brief: layout under font scale, dark mode and right to left
 
-Read AGENT_BRIEF.md first. Run `bash scripts/phone/seed.sh` before the first screenshot (exception to the tools list).
+Read AGENT_BRIEF.md first. The phone is already prepared with permissions, the default phone app role, five fake contacts and six calls. Do not run any setup script.
 
 Open every tab and the Settings and About screens on this device. For each, report:
 1. Text cut off, overlapping, or pushed off screen.

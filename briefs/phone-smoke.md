@@ -2,10 +2,9 @@
 
 Read AGENT_BRIEF.md first: its tools, rules and report files all apply. Only the mission changes.
 
-Before your first screenshot, run `bash scripts/phone/seed.sh`. It grants permissions, makes the
-app the default phone app and adds fake contacts and calls. It is the only exception to the
-"only these tools" list. If it prints `contacts: 0` or `calls: 0`, report that as a finding and
-carry on with what the app shows.
+The phone is already prepared: permissions granted, the app set as the default phone app, five fake
+contacts and six calls added. Do not run any setup script. If the lists are empty, report that as a
+finding and carry on with what the app shows.
 
 Then play your persona and check:
 1. The app opens on **Recents**, not on another tab. Report if it does not.

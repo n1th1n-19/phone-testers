@@ -1,6 +1,6 @@
 # Brief: Recents and swipe
 
-Read AGENT_BRIEF.md first. Run `bash scripts/phone/seed.sh` before the first screenshot (exception to the tools list).
+Read AGENT_BRIEF.md first. The phone is already prepared with permissions, the default phone app role, five fake contacts and six calls. Do not run any setup script.
 
 1. Open Recents. Missed calls should be visibly different from answered ones, and the difference must not be colour alone.
 2. The two calls to "Ben Okafor" an hour ago should appear once as a group with a count, or twice. Say which, and whether the count is readable.

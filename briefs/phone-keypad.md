@@ -1,6 +1,6 @@
 # Brief: Keypad
 
-Read AGENT_BRIEF.md first. Run `bash scripts/phone/seed.sh` before the first screenshot (exception to the tools list).
+Read AGENT_BRIEF.md first. The phone is already prepared with permissions, the default phone app role, five fake contacts and six calls. Do not run any setup script.
 
 1. Open Keypad. Digits 0 to 9, `*` and `#` are present and at least 44 px (about 48 dp) in size.
 2. Type 5550100101: does a contact suggestion or match appear? Is the number readable and left to right?
